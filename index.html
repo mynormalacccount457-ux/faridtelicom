@@ -1,0 +1,538 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Farid Computer</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:10px;
+    font-family:'Poppins','Hind Siliguri',sans-serif;
+    background:linear-gradient(
+        -45deg,
+        #09001b,
+        #001b35,
+        #16002b,
+        #002e35,
+        #10002b
+    );
+    background-size:400% 400%;
+    animation:bgColor 12s ease infinite;
+}
+
+@keyframes bgColor{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* MAIN CARD */
+
+.card{
+    width:100%;
+    max-width:620px;
+    max-height:calc(100dvh - 20px);
+    padding:clamp(12px,3vh,28px);
+    border-radius:30px;
+    position:relative;
+    overflow:hidden;
+    isolation:isolate;
+
+    background:linear-gradient(
+        135deg,
+        rgba(0,60,60,.94),
+        rgba(4,20,55,.96),
+        rgba(0,65,160,.94)
+    );
+
+    border:2px solid transparent;
+    background-clip:padding-box;
+    box-shadow:0 0 30px #00aaff55;
+
+    animation:cardGlow 5s ease-in-out infinite alternate;
+}
+
+.card::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    padding:2px;
+    border-radius:30px;
+    background:linear-gradient(
+        45deg,
+        #00ffcc,
+        #007bff,
+        #ff00e6,
+        #ffee00,
+        #00ffcc
+    );
+    background-size:300% 300%;
+
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite:xor;
+    mask-composite:exclude;
+
+    animation:borderColor 5s linear infinite;
+    pointer-events:none;
+    z-index:5;
+}
+
+@keyframes borderColor{
+    0%{background-position:0% 50%;}
+    100%{background-position:300% 50%;}
+}
+
+@keyframes cardGlow{
+    from{box-shadow:0 0 15px #00eaff55;}
+    to{box-shadow:0 0 40px #a000ff88;}
+}
+
+/* CONTENT */
+
+.content{
+    position:relative;
+    z-index:2;
+}
+
+.welcome{
+    text-align:center;
+    font-size:clamp(9px,2vw,15px);
+    font-weight:700;
+    letter-spacing:3px;
+    color:#00eaff;
+    margin-bottom:clamp(8px,2vh,20px);
+    animation:textGlow 3s infinite alternate;
+}
+
+@keyframes textGlow{
+    from{text-shadow:0 0 5px #00eaff;}
+    to{text-shadow:0 0 18px #00eaff,0 0 30px #008cff;}
+}
+
+/* HEADER */
+
+.header{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:clamp(10px,3vw,25px);
+}
+
+.profile-img{
+    width:clamp(85px,20vw,165px);
+    aspect-ratio:1;
+    border-radius:50%;
+    object-fit:cover;
+    border:5px solid #00d9ff;
+    box-shadow:0 0 15px #00d9ff;
+    animation:photoGlow 4s infinite alternate;
+}
+
+@keyframes photoGlow{
+    0%{border-color:#00eaff;box-shadow:0 0 12px #00eaff;}
+    50%{border-color:#ff00e6;box-shadow:0 0 22px #ff00e6;}
+    100%{border-color:#ffe600;box-shadow:0 0 18px #ffe600;}
+}
+
+.header-info h1{
+    font-size:clamp(24px,6vw,45px);
+    font-weight:800;
+    line-height:1.2;
+    color:white;
+}
+
+.header-info h2{
+    font-size:clamp(17px,4.5vw,30px);
+    color:#ffe600;
+}
+
+.header-info p{
+    font-size:clamp(10px,2.5vw,15px);
+    color:#dceaff;
+}
+
+/* INTRO */
+
+.intro{
+    margin-top:clamp(10px,2vh,22px);
+    padding:clamp(8px,2vh,18px);
+    border-radius:16px;
+    border:1px solid #00cfff88;
+    border-left:5px solid #00d9ff;
+    background:#ffffff0b;
+    text-align:center;
+    font-family:'Hind Siliguri',sans-serif;
+    font-size:clamp(13px,3vw,21px);
+    line-height:1.6;
+}
+
+.intro strong{
+    color:#ffe600;
+    font-size:1.15em;
+    animation:yellowGlow 2s infinite alternate;
+}
+
+@keyframes yellowGlow{
+    from{text-shadow:0 0 3px #ffe600;}
+    to{text-shadow:0 0 15px #ffe600;}
+}
+
+/* STATS */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    text-align:center;
+    margin:clamp(10px,2vh,22px) 0;
+    padding:clamp(8px,2vh,16px) 0;
+    border-top:1px solid #ffffff55;
+    border-bottom:1px solid #ffffff55;
+}
+
+.stat{
+    border-right:1px solid #ffffff44;
+}
+
+.stat:last-child{
+    border:none;
+}
+
+.stat h2{
+    font-size:clamp(18px,4vw,30px);
+    color:white;
+}
+
+.stat p{
+    font-size:clamp(9px,2vw,13px);
+    color:#cbdcff;
+}
+
+/* ADDRESS */
+
+.address{
+    display:flex;
+    gap:12px;
+    margin:clamp(8px,2vh,18px) 0;
+    align-items:flex-start;
+}
+
+.pin{
+    font-size:clamp(22px,5vw,32px);
+}
+
+.address h3{
+    color:#ffe600;
+    font-family:'Hind Siliguri',sans-serif;
+    font-size:clamp(15px,3vw,21px);
+}
+
+.address p{
+    font-family:'Hind Siliguri',sans-serif;
+    font-size:clamp(11px,2.5vw,17px);
+    line-height:1.5;
+}
+
+/* BUTTONS */
+
+.links{
+    display:flex;
+    flex-direction:column;
+    gap:clamp(5px,1.2vh,11px);
+}
+
+.link{
+    min-height:clamp(43px,8vh,67px);
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:7px 14px;
+    border-radius:20px;
+    border:1px solid #398cff;
+    background:#ffffff0b;
+    color:white;
+    text-decoration:none;
+    transition:.35s;
+    animation:buttonGlow 4s infinite alternate;
+}
+
+@keyframes buttonGlow{
+    from{border-color:#168cff;}
+    to{border-color:#00eaff;}
+}
+
+.link:hover{
+    transform:scale(1.025);
+    background:#087cff44;
+    box-shadow:0 0 20px #00cfff99;
+}
+
+.icon{
+    width:35px;
+    flex-shrink:0;
+    font-size:clamp(20px,4vw,29px);
+    text-align:center;
+}
+
+.link h3{
+    font-size:clamp(12px,3vw,17px);
+}
+
+.link p{
+    font-size:clamp(9px,2.3vw,13px);
+    color:#c5dcff;
+    word-break:break-word;
+}
+
+.arrow{
+    margin-left:auto;
+    font-size:25px;
+    transition:.3s;
+}
+
+.link:hover .arrow{
+    transform:translateX(6px);
+    color:#00ffcc;
+}
+
+.whatsapp .icon{color:#00ff70;}
+.phone .icon{color:#00cfff;}
+.location .icon{color:#ff4545;}
+.facebook .icon{color:#258cff;}
+
+/* FOOTER */
+
+.footer{
+    text-align:center;
+    color:#00eaff;
+    margin-top:clamp(8px,2vh,18px);
+    font-size:clamp(12px,3vw,19px);
+    font-style:italic;
+    animation:textGlow 3s infinite alternate;
+}
+
+/* SMALL SCREEN */
+
+@media(max-width:360px){
+    .card{
+        padding:10px;
+        border-radius:20px;
+    }
+
+    .header-info h1{
+        font-size:23px;
+    }
+
+    .header-info h2{
+        font-size:16px;
+    }
+
+    .intro{
+        font-size:12px;
+    }
+
+    .link{
+        padding:5px 9px;
+    }
+}
+
+/* SHORT HEIGHT SCREEN */
+
+@media(max-height:650px){
+    .card{
+        padding:10px 15px;
+    }
+
+    .welcome{
+        margin-bottom:7px;
+    }
+
+    .intro{
+        margin-top:8px;
+        padding:6px;
+    }
+
+    .stats{
+        margin:8px 0;
+        padding:6px 0;
+    }
+
+    .address{
+        margin:7px 0;
+    }
+
+    .links{
+        gap:4px;
+    }
+
+    .link{
+        min-height:35px;
+        padding:4px 10px;
+    }
+
+    .footer{
+        margin-top:6px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="content">
+
+<div class="welcome">
+✦ WELCOME TO MY PROFILE ✦
+</div>
+
+<div class="header">
+
+<img class="profile-img"
+src="farid.jpg"
+alt="Farid">
+
+<div class="header-info">
+<h1>Farid</h1>
+<h2>Farid Computer</h2>
+<p>Telecom & Computer Solution</p>
+</div>
+
+</div>
+
+<div class="intro">
+আস সালামু আলাইকুম!
+<br>
+<strong>❤️ ফরিদ কম্পিউটার ❤️</strong>
+<br>
+এ আপনাকে স্বাগতম...
+</div>
+
+<div class="stats">
+
+<div class="stat">
+<h2>1K+</h2>
+<p>Customers</p>
+</div>
+
+<div class="stat">
+<h2>5+</h2>
+<p>Experience</p>
+</div>
+
+<div class="stat">
+<h2>100%</h2>
+<p>Trusted</p>
+</div>
+
+</div>
+
+<div class="address">
+<div class="pin">📍</div>
+
+<div>
+<h3>ঠিকানা:</h3>
+<p>
+কোয়ালিটির বিপরীত, IFIC ব্যাংকের নিচে,
+গলির ভিতর, চৌমুহনী, পুকুরিয়া,
+বাঁশখালী, চট্টগ্রাম।
+</p>
+</div>
+</div>
+
+<div class="links">
+
+<a class="link whatsapp"
+href="https://wa.me/8801811943998"
+target="_blank">
+
+<span class="icon">◉</span>
+<div>
+<h3>WhatsApp Chat</h3>
+<p>01811943998</p>
+</div>
+<span class="arrow">➜</span>
+</a>
+
+<a class="link phone"
+href="tel:+8801811943998">
+
+<span class="icon">☎</span>
+<div>
+<h3>Call Now</h3>
+<p>01811-943998</p>
+</div>
+<span class="arrow">➜</span>
+</a>
+
+<a class="link location"
+href="https://www.google.com/maps/search/?api=1&query=Choumuhuni+Pukuria+Banshkhali+Chattogram+Bangladesh"
+target="_blank">
+
+<span class="icon">📍</span>
+<div>
+<h3>Find Us on Map</h3>
+<p>Choumuhuni, Banshkhali</p>
+</div>
+<span class="arrow">➜</span>
+</a>
+
+<a class="link facebook"
+href="#">
+
+<span class="icon">f</span>
+<div>
+<h3>Facebook Page</h3>
+<p>Visit Our Facebook</p>
+</div>
+<span class="arrow">➜</span>
+</a>
+
+</div>
+
+<div class="footer">
+Stay Connected ♡
+</div>
+
+</div>
+</div>
+
+<script>
+/* Dynamic color changing glow */
+let hue = 0;
+
+setInterval(() => {
+    hue = (hue + 1) % 360;
+
+    document.documentElement.style.setProperty(
+        '--dynamic-color',
+        `hsl(${hue}, 100%, 60%)`
+    );
+}, 50);
+</script>
+
+</body>
+</html>
